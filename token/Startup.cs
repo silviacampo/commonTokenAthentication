@@ -40,6 +40,9 @@ namespace token
 			.AddEntityFrameworkStores<ApplicationDbContext>()
 			.AddDefaultTokenProviders();
 
+			// Configure using a sub-section of the appsettings.json file.
+			services.Configure<TokenDomainOptions>(Configuration.GetSection("TokenDomain"));
+
 			services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
 
 			//https://www.c-sharpcorner.com/article/test-your-asp-net-core-web-api-with-swagger/

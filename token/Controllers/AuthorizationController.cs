@@ -119,36 +119,17 @@ namespace token.Controllers
 				// Include resources and scopes, as appropriate
 				var scope = new[]
 				{
-		OpenIdConnectConstants.Scopes.OpenId,
-		OpenIdConnectConstants.Scopes.Email,
-		OpenIdConnectConstants.Scopes.Profile,
-		OpenIdConnectConstants.Scopes.OfflineAccess,
-		OpenIddictConstants.Scopes.Roles
-	}.Intersect(request.GetScopes());
+					OpenIdConnectConstants.Scopes.OpenId,
+					OpenIdConnectConstants.Scopes.Email,
+					OpenIdConnectConstants.Scopes.Profile,
+					OpenIdConnectConstants.Scopes.OfflineAccess,
+					OpenIddictConstants.Scopes.Roles
+				}.Intersect(request.GetScopes());
 
 				ticket.SetResources(_domainOptions.Consumer); //application server
 				ticket.SetScopes(scope);
 				// Sign in the user
 				return SignIn(ticket.Principal, ticket.Properties, ticket.AuthenticationScheme);
-
-
-				//// Create a new ClaimsIdentity holding the user identity.
-				//var identity = new ClaimsIdentity(
-				//	OpenIddictServerDefaults.AuthenticationScheme,
-				//	OpenIdConnectConstants.Claims.Name,
-				//	OpenIdConnectConstants.Claims.Role);
-				//// Add a "sub" claim containing the user identifier, and attach
-				//// the "access_token" destination to allow OpenIddict to store it
-				//// in the access token, so it can be retrieved from your controllers.
-				//identity.AddClaim(OpenIdConnectConstants.Claims.Subject,
-				//	"71346D62-9BA5-4B6D-9ECA-755574D628D8",
-				//	OpenIdConnectConstants.Destinations.AccessToken);
-				//identity.AddClaim(OpenIdConnectConstants.Claims.Name, request.Username,
-				//	OpenIdConnectConstants.Destinations.AccessToken);
-				//// ... add other claims, if necessary.
-				//var principal = new ClaimsPrincipal(identity);
-				//// Ask OpenIddict to generate a new token and return an OAuth2 token response.
-				//return SignIn(principal, OpenIddictServerDefaults.AuthenticationScheme);
 			}
 			// Return bad request if the request is not for password grant type
 			return BadRequest(new OpenIdConnectResponse
