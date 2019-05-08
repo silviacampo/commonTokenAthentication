@@ -1,21 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.HttpsPolicy;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using OpenIddict.Validation;
 using Swashbuckle.AspNetCore.Swagger;
 using TokenAuthenticationService;
 using TokenAuthenticationService.Data;
+using TokenAuthenticationService.Models;
 
 namespace token
 {
@@ -35,13 +31,26 @@ namespace token
 
 			services.AddDbContext<ApplicationDbContext>(options =>
 			{
-			// Configure the context to use an in-memory store.
-			options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
-			// Register the entity sets needed by OpenIddict.
-			// Note: use the generic overload if you need
-			// to replace the default OpenIddict entities.
-			options.UseOpenIddict();
+				// Configure the context to use an in-memory store.
+				options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
+				// Register the entity sets needed by OpenIddict.
+				// Note: use the generic overload if you need
+				// to replace the default OpenIddict entities.
+				options.UseOpenIddict();
 			});
+
+			services.AddIdentity<ApplicationUser, IdentityRole>(options => {
+				options.Password.RequireDigit = false;
+				options.Password.RequiredLength = 6;
+				options.Password.RequireNonAlphanumeric = false;
+				options.Password.RequireUppercase = false;
+				options.Password.RequireLowercase = false;
+				options.Stores.MaxLengthForKeys = 128;
+			})
+			.AddEntityFrameworkStores<ApplicationDbContext>()
+			.AddDefaultUI()
+			.AddDefaultTokenProviders();
+
 			services.AddOpenIddict()
 				// Register the OpenIddict core services.
 				.AddCore(options =>
@@ -79,7 +88,7 @@ namespace token
 			//https://www.c-sharpcorner.com/article/test-your-asp-net-core-web-api-with-swagger/
 			services.AddSwaggerGen(c =>
 			{
-				c.SwaggerDoc("v2.0", new Info { Title = "Token Authentication Service", Version = "2.0" });
+				c.SwaggerDoc("v2.0", new Info { Title = "Token Authentication", Version = "2.0" });
 				c.OperationFilter<CustomContentType>();
 				c.IncludeXmlComments(System.IO.Path.Combine(AppContext.BaseDirectory, "SwaggerDemo.xml"));
 			});
@@ -106,7 +115,7 @@ namespace token
 			app.UseSwagger();
 			app.UseSwaggerUI(c =>
 			{
-				c.SwaggerEndpoint("/token/swagger/v2.0/swagger.json", "Token Authentication Service (V 2.0)");
+				c.SwaggerEndpoint("/token/swagger/v2.0/swagger.json", "Token Authentication (V 2.0)");
 			});
 
 			app.UseHttpsRedirection();
