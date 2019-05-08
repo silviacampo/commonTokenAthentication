@@ -2,10 +2,10 @@
   "iisSettings": {
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
-    "iisExpress": {
-      "applicationUrl": "http://localhost:49210",
-      "sslPort": 44378
-    }
+	"iisExpress": {
+		"applicationUrl": "http://localhost:8086",
+		"sslPort": 0
+	}
   },
   "$schema": "http://json.schemastore.org/launchsettings.json",
   "profiles": {
