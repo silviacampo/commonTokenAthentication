@@ -50,7 +50,7 @@ namespace token.Controllers
 		/// <param name="request">Request fields</param> 
 		/// <response code="400">If information is wrong</response> 
 		[HttpPost("~/auth"), Produces("application/json")]
-		public async Task<IActionResult> ExchangeAsync(OpenIdConnectRequest request)
+		public async Task<IActionResult> AuthPost(OpenIdConnectRequest request)
 		{
 			if (request.IsPasswordGrantType())
 			{
