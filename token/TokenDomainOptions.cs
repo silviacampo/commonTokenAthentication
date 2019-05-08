@@ -11,9 +11,9 @@ namespace TokenAuthenticationService
         {
             // Set default values.
             Issuer = "http://localhost:8086/tokena";
-            Consumer = "http://localhost:8087/agenda";
+            Consumer = new List<string> { "http://localhost:8087/agenda" };
         }
         public string Issuer { get; set; }
-        public string Consumer { get; set; }
+        public List<string> Consumer { get; set; }
     }
 }
