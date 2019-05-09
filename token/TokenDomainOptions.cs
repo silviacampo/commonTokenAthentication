@@ -10,7 +10,7 @@ namespace TokenAuthenticationService
         public TokenDomainOptions()
         {
             // Set default values.
-            Issuer = "http://localhost:8086/tokena";
+            Issuer = "http://localhost:8086/token";
             Consumer = new List<string> { "http://localhost:8087/agenda" };
         }
         public string Issuer { get; set; }
