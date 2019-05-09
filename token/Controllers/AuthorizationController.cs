@@ -1,8 +1,14 @@
 ﻿// https://kevinchalet.com/2017/01/30/implementing-simple-token-authentication-in-aspnet-core-with-openiddict/
+/* To test in Fiddler:
+Post http://localhost:8086/token/auth
+Header:
+User-Agent: Fiddler
+Content-Type: application/x-www-form-urlencoded
+Body:
+grant_type=password&username=silvia@email&password=123456
+*/
 
-using System;
 using System.Linq;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using AspNet.Security.OpenIdConnect.Extensions;
 using AspNet.Security.OpenIdConnect.Primitives;
@@ -12,7 +18,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using OpenIddict.Abstractions;
-using OpenIddict.Server;
 using TokenAuthenticationService;
 using TokenAuthenticationService.Models;
 using TokenAuthenticationService.Models.ManageViewModels;

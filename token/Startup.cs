@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Security.Cryptography.X509Certificates;
+using System.Text;
 using AspNet.Security.OpenIdConnect.Primitives;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -9,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using OpenIddict.Validation;
 using Swashbuckle.AspNetCore.Filters;
 using Swashbuckle.AspNetCore.Swagger;
@@ -126,8 +129,16 @@ namespace token
 			services.AddAuthentication(options =>
 			{
 				options.DefaultScheme = OpenIddictValidationDefaults.AuthenticationScheme;
-			}).AddOAuthValidation();
-
+			})
+			.AddCookie(options => {
+				options.LoginPath = "/Account/Unauthorized/";
+				options.AccessDeniedPath = "/Account/Forbidden/";
+			})
+		.AddJwtBearer(options => {
+			options.RequireHttpsMetadata = false;
+			options.Audience = "http://localhost:8087/agenda";
+			options.Authority = "http://localhost:8086/token";
+		});
 
 		}
 

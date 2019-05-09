@@ -1,5 +1,10 @@
-﻿using AspNet.Security.OpenIdConnect.Extensions;
-using AspNet.Security.OpenIdConnect.Primitives;
+﻿/* To test in Fiddler:
+Get http://localhost:8086/token/api/test
+Header:
+User-Agent: Fiddler
+Authorization: bearer eyJhbGciOiJSUzI1NiIs...
+*/
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,7 +17,8 @@ namespace token.Controllers
 		/// </summary>
 		/// <response code="200">If it's ok</response>
 		/// <response code="403">You do not have necessary permissions for the resource</response> 
-		[Authorize, HttpGet("~/api/test")]
+		[Authorize(AuthenticationSchemes =
+	JwtBearerDefaults.AuthenticationScheme), HttpGet("~/api/test")]
 
 		[Produces("application/json")]
 		[ProducesResponseType(200)]
