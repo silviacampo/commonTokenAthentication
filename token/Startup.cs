@@ -136,8 +136,8 @@ namespace token
 			})
 		.AddJwtBearer(options => {
 			options.RequireHttpsMetadata = false;
-			options.Audience = "http://localhost:8087/agenda";
-			options.Authority = "http://localhost:8086/token";
+			options.Audience = Configuration.GetSection("TokenDomain:Consumer").Value; //this server
+			options.Authority = Configuration.GetSection("TokenDomain:Issuer").Value; //authentication server
 		});
 
 		}
