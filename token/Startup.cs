@@ -55,16 +55,6 @@ namespace token
 				c.SwaggerDoc("v2.0", new Info { Title = "Token Authentication", Version = "2.0" });
 				c.OperationFilter<CustomContentType>();
 				c.IncludeXmlComments(System.IO.Path.Combine(AppContext.BaseDirectory, "SwaggerDemo.xml"));
-
-				c.AddSecurityDefinition("oauth2", new ApiKeyScheme
-				{
-					Description = "Standard Authorization header using the Bearer scheme. Example: \"bearer {token}\"",
-					In = "header",
-					Name = "Authorization",
-					Type = "apiKey"
-				});
-				//c.OperationFilter<SecurityRequirementsOperationFilter>();
-
 			});
 
 			services.AddDbContext<ApplicationDbContext>(options =>
