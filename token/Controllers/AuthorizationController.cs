@@ -145,6 +145,19 @@ namespace token.Controllers
 		}
 
 		/// <summary>
+		/// 
+		/// </summary>
+		/// <returns></returns>
+		[HttpPost("~/logout")]
+		[ProducesResponseType(200)]
+		[ProducesResponseType(400)]
+		public async Task<IActionResult> Logout()
+		{
+			await _signInManager.SignOutAsync();
+			return SignOut(OpenIdConnectServerDefaults.AuthenticationScheme);
+		}
+
+		/// <summary>
 		/// Register
 		/// </summary>
 		/// <param name="model">Register fields</param> 

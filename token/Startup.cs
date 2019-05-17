@@ -83,6 +83,7 @@ namespace token
 					options.UseMvc();
 					// Enable the token endpoint.
 					options.EnableTokenEndpoint("/auth");
+					options.EnableLogoutEndpoint("/logout");
 					options.UseJsonWebTokens();
 					// Enable the password flow.
 					options.AllowPasswordFlow();
